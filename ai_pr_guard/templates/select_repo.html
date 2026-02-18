@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Select repository</h2>
+  <p class="muted">Showing up to 50 recently updated repositories you can access.</p>
+
+  {% if not repos %}
+    <article>Could not load repositories. Make sure you are connected.</article>
+  {% else %}
+    <form method="post" action="/select-repo">
+      <fieldset>
+        <legend>Repository</legend>
+        {% for r in repos %}
+          <label>
+            <input type="radio" name="repo_full_name" value="{{ r.full_name }}" {% if r.full_name == selected %}checked{% endif %} required />
+            <code>{{ r.full_name }}</code> <span class="muted">({{ "private" if r.private else "public" }})</span>
+          </label>
+        {% endfor %}
+      </fieldset>
+      <button type="submit">Save</button>
+    </form>
+  {% endif %}
+{% endblock %}
+

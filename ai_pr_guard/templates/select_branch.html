@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Select base branch</h2>
+  <p class="muted">Repository: <code>{{ repo_full_name }}</code></p>
+
+  {% if not branches %}
+    <article>Could not load branches. Make sure a repository is selected.</article>
+  {% else %}
+    <form method="post" action="/select-branch">
+      <fieldset>
+        <legend>Base branch</legend>
+        {% for b in branches %}
+          <label>
+            <input type="radio" name="base_branch" value="{{ b.name }}" {% if b.name == selected %}checked{% endif %} required />
+            <code>{{ b.name }}</code>
+          </label>
+        {% endfor %}
+      </fieldset>
+      <button type="submit">Save</button>
+    </form>
+  {% endif %}
+{% endblock %}
+

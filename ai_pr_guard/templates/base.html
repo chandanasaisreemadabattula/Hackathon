@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title or "Sentinel" }}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <style>
+      .muted { opacity: 0.75; }
+      .pill { display:inline-block; padding: 0.1rem 0.5rem; border-radius: 999px; background: #eef; font-size: 0.85rem; }
+      .sev-low { background: #eef7ff; }
+      .sev-medium { background: #fff7e6; }
+      .sev-high { background: #ffecec; }
+      .sev-critical { background: #ffd6d6; font-weight: 700; }
+      code { font-size: 0.9em; }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <nav>
+        <ul>
+          <li><strong><a href="/dashboard">Sentinel</a></strong></li>
+        </ul>
+        <ul>
+          <li><a href="/dashboard">Dashboard</a></li>
+          <li><a href="/reviews">Reviews</a></li>
+          <li><a href="/connect">Connect</a></li>
+        </ul>
+      </nav>
+
+      {% if flash %}
+        <article style="margin-top: 1rem;">
+          <strong>{{ flash.title }}</strong><br/>
+          <span class="muted">{{ flash.message }}</span>
+        </article>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+
+      <footer class="muted" style="margin-top: 2rem;">
+        <small>Local UI. Token/config stored on this machine.</small>
+      </footer>
+    </main>
+  </body>
+</html>
+

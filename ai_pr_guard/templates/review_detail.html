@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Review for PR #{{ pr_number }}</h2>
+  <p class="muted">Repo: <code>{{ repo_full_name }}</code></p>
+
+  {% if not record %}
+    <article>No stored review found for this PR yet.</article>
+  {% else %}
+    <article>
+      <h3>Summary</h3>
+      <ul>
+        <li>Findings: <strong>{{ findings_total }}</strong></li>
+        <li>Static findings: {{ static_count }}</li>
+        <li>LLM parsed JSON: {{ "yes" if llm_parse_ok else "no" }}</li>
+        {% if head_sha %}
+          <li>Head SHA: <code>{{ head_sha }}</code></li>
+        {% endif %}
+      </ul>
+    </article>
+
+    <article>
+      <h3>Findings</h3>
+      {% if not findings %}
+        <p class="muted">No findings stored.</p>
+      {% else %}
+        <ul>
+          {% for f in findings %}
+            <li>
+              <span class="pill sev-{{ f.severity|lower }}">{{ f.severity|upper }}</span>
+              <strong>{{ f.title }}</strong>
+              <div class="muted">({{ f.id }} · source {{ f.source }})</div>
+              <div>{{ f.details }}</div>
+              {% if f.suggestion %}
+                <div class="muted"><strong>Suggestion:</strong> {{ f.suggestion }}</div>
+              {% endif %}
+              {% if f.style_rule %}
+                <div class="muted"><strong>Style rule:</strong> <code>{{ f.style_rule }}</code></div>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </article>
+
+    {% if llm_raw %}
+      <article>
+        <h3>LLM raw output (parse failed)</h3>
+        <pre style="white-space: pre-wrap;">{{ llm_raw }}</pre>
+      </article>
+    {% endif %}
+  {% endif %}
+{% endblock %}
+

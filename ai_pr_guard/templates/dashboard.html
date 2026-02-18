@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Dashboard</h2>
+
+  <article>
+    <h3>Current config</h3>
+    <ul>
+      <li>GitHub: {% if connected %}<span class="pill">connected</span>{% else %}<span class="pill">not connected</span>{% endif %}</li>
+      <li>Repo: {% if repo_full_name %}<code>{{ repo_full_name }}</code>{% else %}<span class="muted">not selected</span>{% endif %}</li>
+      <li>Base branch: {% if base_branch %}<code>{{ base_branch }}</code>{% else %}<span class="muted">not selected</span>{% endif %}</li>
+      <li>LLM provider: <code>{{ llm_provider }}</code> / model: <code>{{ llm_model }}</code></li>
+    </ul>
+
+    <p>
+      <a href="/connect">Connect</a>
+      {% if connected %} · <a href="/select-repo">Select repo</a>{% endif %}
+      {% if connected and repo_full_name %} · <a href="/select-branch">Select branch</a>{% endif %}
+    </p>
+  </article>
+
+  <article>
+    <h3>Trigger a PR review</h3>
+    <form method="post" action="/review">
+      <label>
+        PR number
+        <input type="number" name="pr_number" min="1" placeholder="123" required {% if not ready %}disabled{% endif %} />
+      </label>
+      <button type="submit" {% if not ready %}disabled{% endif %}>Review now</button>
+      {% if not ready %}
+        <p class="muted">Connect, select repo, and select base branch first.</p>
+      {% endif %}
+    </form>
+  </article>
+
+  <article>
+    <h3>Learned team style (top)</h3>
+    {% if style_rules %}
+      <ul>
+        {% for r in style_rules %}
+          <li><code>{{ r.rule }}</code> <span class="muted">(accepted {{ r.accepted_count }}, rejected {{ r.rejected_count }})</span></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">No style rules learned yet. Check findings in GitHub and sync feedback (or just keep reviewing).</p>
+    {% endif %}
+  </article>
+{% endblock %}
+

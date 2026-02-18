@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Connect to GitHub</h2>
+  <p class="muted">Paste a GitHub token (PAT). It will be stored locally in your user config.</p>
+
+  <form method="post" action="/connect">
+    <label>
+      GitHub token
+      <input type="password" name="token" placeholder="ghp_... / github_pat_..." required />
+    </label>
+    <button type="submit">Connect</button>
+  </form>
+
+  {% if me %}
+    <hr/>
+    <p>Connected as <code>{{ me.login }}</code>.</p>
+  {% endif %}
+{% endblock %}
+

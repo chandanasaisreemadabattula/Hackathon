@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Reviews</h2>
+  {% if not repo_full_name %}
+    <article>
+      Select a repository first.
+      <p><a href="/select-repo">Select repo</a></p>
+    </article>
+  {% else %}
+    <p class="muted">Repository: <code>{{ repo_full_name }}</code></p>
+    {% if not reviews %}
+      <article>No reviews yet. Trigger a review from the dashboard.</article>
+    {% else %}
+      <figure>
+        <table role="grid">
+          <thead>
+            <tr>
+              <th>PR</th>
+              <th>When</th>
+              <th>Findings</th>
+              <th>LLM parsed</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in reviews %}
+              <tr>
+                <td><a href="/reviews/{{ r.pr_number }}">#{{ r.pr_number }}</a></td>
+                <td class="muted">{{ r.created_at_human }}</td>
+                <td>{{ r.findings_total }}</td>
+                <td>{{ "yes" if r.llm_parse_ok else "no" }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </figure>
+    {% endif %}
+  {% endif %}
+{% endblock %}
+
