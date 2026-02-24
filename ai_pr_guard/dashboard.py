@@ -82,7 +82,7 @@ def attach_dashboard(app: FastAPI) -> None:
 
     @app.get("/select-repo", response_class=HTMLResponse)
     async def select_repo_get(request: Request) -> HTMLResponse:
-        cfg2 = load_config()
+       #cfg2 = load_config()
         if not cfg2.github_token:
             return templates.TemplateResponse(
                 "base.html",
