@@ -32,7 +32,7 @@ def attach_dashboard(app: FastAPI) -> None:
 
     @app.get("/dashboard", response_class=HTMLResponse)
     async def dashboard(request: Request) -> HTMLResponse:
-        cfg2 = load_config()
+      //  cfg2 = load_config()
         ready = bool(cfg2.github_token and cfg2.repo_full_name and cfg2.base_branch)
         connected = bool(cfg2.github_token)
         style = list_style_rules(cfg2.db_path, limit=10) if connected else []
