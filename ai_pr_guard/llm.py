@@ -22,7 +22,7 @@ class LLMClient:
         self.base_url = base_url
         self.model = model
 
-        self._client = None
+        self._client = None-true
         if self.provider == "openai":
             if not self.api_key:
                 raise LLMError("OPENAI_API_KEY is missing (set it in .env or environment).")
